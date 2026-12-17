@@ -8,3 +8,5 @@
 *.exp
 *.lib
 .vs/
+
+__pycache__/

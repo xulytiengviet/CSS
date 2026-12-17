@@ -6,6 +6,11 @@ Gõ `Tizb Vidf` để nhập **Tiếng Việt** ngay trong ô đang soạn thả
 
 ## Tải trực tiếp
 
+> [!WARNING]
+> Đã có báo cáo **“Virus detected”** khi tải cả x64 và x86. Nếu máy chặn, hãy dừng tải, giữ nguyên cách ly và xem [hướng dẫn kiểm tra cảnh báo](https://github.com/xulytiengviet/CSS/blob/main/SECURITY.md). [Microsoft Defender](https://github.com/xulytiengviet/CSS/actions/runs/50020735216) và ClamAV không phát hiện mối đe dọa trong lần quét tĩnh của dự án. Chưa xác định được nguyên nhân trên máy báo lỗi.
+
+Gmail có thể chặn tệp EXE ngay cả khi nằm trong ZIP. Khi chia sẻ qua email, hãy gửi [trang thông tin bộ gõ](https://github.com/xulytiengviet/CSS) thay cho tệp đính kèm. [Chính sách tệp của Gmail](https://support.google.com/mail/answer/6590?hl=vi).
+
 | Hệ điều hành | Tệp tải về |
 | --- | --- |
 | Windows 11 hoặc Windows 10 64-bit | **[Tải bản x64](https://raw.githubusercontent.com/xulytiengviet/CSS/main/downloads/CVNSS4-Windows-x64.zip)** |
