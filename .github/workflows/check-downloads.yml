@@ -18,4 +18,5 @@ jobs:
         with:
           persist-credentials: false
       - name: Inspect ZIPs and scan with Microsoft Defender
+        shell: powershell
         run: python tools/verify_release.py --defender

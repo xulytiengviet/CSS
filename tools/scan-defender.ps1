@@ -2,6 +2,9 @@
 [CmdletBinding()]
 param([Parameter(Mandatory)][string]$ScanPath)
 $ErrorActionPreference = 'Stop'
+# The parent shell can be PowerShell 7, whose module path also contains
+# incompatible versions of Windows PowerShell's built-in modules.
+Import-Module "$PSHOME\Modules\Microsoft.PowerShell.Security\Microsoft.PowerShell.Security.psd1"
 $root = (Resolve-Path -LiteralPath $ScanPath).ProviderPath
 $status = Get-MpComputerStatus
 if (-not $status.AMServiceEnabled -or -not $status.AntivirusEnabled -or
@@ -26,8 +29,9 @@ if (-not (Test-Path -LiteralPath $scanner -PathType Leaf)) {
 & $scanner -Scan -ScanType 3 -File $root
 $result = $LASTEXITCODE
 # A successfully remediated detection can also produce exit code zero.
+$leaf = Split-Path -Leaf $root
 $alerts = @(Get-MpThreatDetection | Where-Object {
-    @($_.Resources | Where-Object { $_ -like "*$root*" }).Count -gt 0
+    @($_.Resources | Where-Object { $_ -like "*$leaf*" }).Count -gt 0
 })
 foreach ($alert in $alerts) {
     $name = (Get-MpThreatCatalog -ThreatID $alert.ThreatID).ThreatName
