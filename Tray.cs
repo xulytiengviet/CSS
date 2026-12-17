@@ -1,20 +1,17 @@
 using System;
 using System.Drawing;
 using System.Reflection;
-using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
+[assembly: AssemblyCompany("Long Ngo")]
+[assembly: AssemblyProduct("CVNSS4.0")]
 [assembly: AssemblyTitle("CVNSS4.0")]
 [assembly: AssemblyDescription("Bộ gõ CVNSS4.0 Unicode")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 internal static class Tray
 {
-    [DllImport("CvnssCore.dll", ExactSpelling=true, CallingConvention=CallingConvention.Cdecl)]
-    [DefaultDllImportSearchPaths(DllImportSearchPath.ApplicationDirectory | DllImportSearchPath.System32)]
-    private static extern int SetTyping(int enable);
-
     [STAThread]
     private static void Main()
     {
@@ -24,7 +21,7 @@ internal static class Tray
             if (!first) return;
             try { Run(); }
             catch (Exception ex) {
-                MessageBox.Show("Không mở được bộ gõ. Hãy giải nén cả hai tệp vào cùng thư mục.\n" +
+                MessageBox.Show("Không mở được bộ gõ CVNSS4.0.\n" +
                     ex.Message, "CVNSS4.0", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -33,6 +30,7 @@ internal static class Tray
     private static void Run()
     {
         var app = Assembly.GetExecutingAssembly();
+        using (var core = new EmbeddedCore())
         using (var blue = app.GetManifestResourceStream("on.ico"))
         using (var gray = app.GetManifestResourceStream("off.ico"))
         using (var on = new Icon(blue, SystemInformation.SmallIconSize))
@@ -41,7 +39,7 @@ internal static class Tray
         {
             bool enabled = false;
             Action toggle = delegate {
-                if (SetTyping(enabled ? 0 : 1) == 0) {
+                if (core.SetTyping(enabled ? 0 : 1) == 0) {
                     MessageBox.Show("Không bật được bộ gõ trong phiên Windows này.", "CVNSS4.0",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
@@ -59,7 +57,7 @@ internal static class Tray
             try { toggle(); Application.Run(); }
             finally {
                 tray.Visible = false;
-                if (enabled) SetTyping(0);
+                if (enabled) core.SetTyping(0);
             }
         }
     }

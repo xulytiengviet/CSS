@@ -17,5 +17,6 @@ for platform in x86 x64; do
     -deterministic -out:"$out/CVNSS4.exe" -r:"$NET48_REFS/mscorlib.dll" \
     -r:"$NET48_REFS/System.dll" -r:"$NET48_REFS/System.Windows.Forms.dll" \
     -r:"$NET48_REFS/System.Drawing.dll" -win32icon:on.ico -win32manifest:app.manifest \
-    -resource:on.ico,on.ico -resource:off.ico,off.ico Tray.cs
+    -resource:on.ico,on.ico -resource:off.ico,off.ico \
+    -resource:"$out/CvnssCore.dll",CvnssCore.dll Tray.cs EmbeddedCore.cs
 done

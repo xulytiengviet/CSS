@@ -1,6 +1,8 @@
-# CVNSS4.0 · Bộ gõ tiếng Việt Unicode
+# CVNSS4.0 · Bộ gõ Unicode cho Windows x64 và x86
 
 Gõ `Tizb Vidf` để nhập **Tiếng Việt** ngay trong ô đang soạn thảo. Bộ gõ chạy dưới khay hệ thống, chỉ có một thao tác Bật/Tắt.
+
+**Bộ gõ được phát triển bởi Long Ngo.** Phiên bản 1.1.0 nhúng lõi C++ vào tệp chạy. Mỗi gói ZIP chỉ gồm `CVNSS4.exe` và [`Huongdan.txt`](Huongdan.txt).
 
 ## Tải trực tiếp
 
@@ -15,7 +17,9 @@ Xem **Settings → System → About → System type** nếu chưa rõ máy đang
 
 ## Sử dụng
 
-1. Giải nén ZIP vào thư mục riêng. Giữ `CVNSS4.exe` và `CvnssCore.dll` của cùng một gói cạnh nhau.
+Nếu đang dùng bản cũ, mở **Task Manager** → chọn **CVNSS4.exe** → **End task** trước khi chạy bản mới. Nhấp S để Tắt vẫn giữ ứng dụng trong khay hệ thống.
+
+1. Giải nén gói ZIP vào thư mục riêng. Bạn có thể dùng riêng `CVNSS4.exe`.
 2. Chọn bàn phím **ENG (US)**, tắt bộ gõ tiếng Việt khác rồi chạy **CVNSS4.exe**.
 3. Tìm biểu tượng **S** bên cạnh đồng hồ. Bấm một lần để chuyển giữa **xanh đậm (Bật)** và **xám (Tắt)**.
 4. Gõ từng phím trong Notepad để thử. Backspace lùi từng phím của âm tiết đang gõ.
@@ -26,15 +30,23 @@ Xem **Settings → System → About → System type** nếu chưa rõ máy đang
 | `Toiy iwy Vidf Nam.` | Tôi yêu Việt Nam. |
 | `TIZB VIDF` | TIẾNG VIỆT |
 
-Bộ gõ hoạt động ngoại tuyến, không ghi nhật ký phím và không thay đổi clipboard. **Tắt khi nhập mật khẩu**, đặc biệt trong trình duyệt hoặc ứng dụng có ô nhập tùy chỉnh. Xem [hướng dẫn đầy đủ](HUONG-DAN.txt).
+Bộ gõ hoạt động ngoại tuyến, không ghi nhật ký phím và không thay đổi clipboard. **Tắt khi nhập mật khẩu**, đặc biệt trong trình duyệt hoặc ứng dụng có ô nhập tùy chỉnh. Xem [hướng dẫn đầy đủ](Huongdan.txt) và [cách gõ CVNSS4.0](https://cvnss.sourceforge.io/).
 
 Bản phát hành thử nghiệm chưa ký số. Windows có thể hiển thị cảnh báo SmartScreen. Một số ứng dụng chặn SendInput hoặc chạy với quyền cao hơn có thể không nhận đủ ký tự.
+
+## Về Chữ VN Song Song 4.0
+
+**Chữ VN Song Song 4.0 (CVNSS4.0)** dùng 26 chữ cái La-tinh để viết tiếng Việt không dấu, rút gọn. Công trình do **Kiều Trường Lâm** và **Trần Tư Bình** đồng sáng tạo, được cấp bản quyền số **1850/2020/QTG ngày 25/3/2020**, nhằm sử dụng song song với Chữ Quốc ngữ.
+
+Công trình kết hợp **Chữ Việt Nhanh** của Trần Tư Bình với hệ thống **18 ký hiệu dấu thay thế** của Kiều Trường Lâm.
 
 ## Biên dịch
 
 ### Visual Studio 2022 trên Windows
 
-Cần Desktop development with C++, Windows SDK và .NET Framework 4.8. Mở **x64 Native Tools Command Prompt** hoặc **x86 Native Tools Command Prompt** tại thư mục dự án, sau đó chạy `build.cmd`. Mỗi lần chạy tạo EXE và DLL cho kiến trúc đã chọn trong `bin\x64` hoặc `bin\x86`. Tệp `Tray.cs` quản lý WinForms NotifyIcon. Lõi xử lý phím và chuyển đổi nằm trong DLL C++17.
+Cần Desktop development with C++, Windows SDK và .NET Framework 4.8. Mở **x64 Native Tools Command Prompt** hoặc **x86 Native Tools Command Prompt** tại thư mục dự án, sau đó chạy `build.cmd`. Mỗi lần chạy tạo `CVNSS4.exe` trong `bin\x64` hoặc `bin\x86`. Trình biên dịch nhúng `CvnssCore.dll` vào EXE dưới dạng tài nguyên .NET. DLL trong thư mục biên dịch chỉ dùng cho khâu tạo EXE và kiểm tra gói ZIP. Tệp `Tray.cs` quản lý WinForms NotifyIcon.
+
+Khi mở EXE, `EmbeddedCore.cs` lưu bản sao DLL trong `%LOCALAPPDATA%\CVNSS4\<SHA-256>` nếu chưa có. Mỗi lần chạy, ứng dụng đối chiếu mã SHA-256 của bản sao với tài nguyên đã nhúng trước khi nạp bằng đường dẫn tuyệt đối. Ứng dụng không tìm DLL cạnh EXE. Có thể xóa thư mục bộ nhớ đệm sau khi đóng hẳn bộ gõ.
 
 Tùy chọn `build.cmd cli` dùng C++/CLI để tạo một EXE. Cần C++/CLI support for v143, .NET Framework 4.8 Developer Pack và Visual C++ Runtime phù hợp. Chưa kiểm thử hai lệnh MSVC này.
 
@@ -47,7 +59,7 @@ bash build-cross.sh
 python3 package.py
 ```
 
-Sau khi có đủ hai bản dựng, `package.py` kiểm tra kiến trúc của từng tệp rồi tạo hai gói ZIP và `SHA256SUMS.txt` trong `dist/`.
+Sau khi có đủ hai bản dựng, `package.py` kiểm tra kiến trúc của từng tệp và đối chiếu DLL đã nhúng với bản vừa biên dịch, sau đó tạo hai gói ZIP và `SHA256SUMS.txt` trong `dist/`.
 
 ## Nguyên tắc
 
@@ -74,6 +86,6 @@ g++ -std=c++17 -O2 -Wall -Wextra tests/check.cpp -o check
 
 Đã chạy 23 phép tự kiểm tra của tệp gốc và đối chiếu 58.314 trường hợp gõ rồi xóa với 24 lựa chọn âm đầu (kể cả âm đầu rỗng), 810 mã vần và các kiểu viết hoa khác nhau. Tất cả đều khớp. Tập này có cả các tổ hợp không phải từ có nghĩa. Kết quả cho biết mức khớp với bộ chuyển đổi trên tập thử.
 
-Đã thử bản x64 với Wine 10, Wine Mono 9.4 và ô Win32 Edit, gồm chuyển đổi Unicode, viết hoa, Backspace và Bật/Tắt. Đã chạy DLL x86 trong trình giả lập Unicorn với các hàm Windows mô phỏng cho các thao tác trên. Chưa kiểm thử giao diện x86, Windows thật, Microsoft Office, trình duyệt hoặc ứng dụng nhắn tin.
+Đã chạy riêng EXE x64 trong thư mục không có DLL với Wine 10, Wine Mono 9.4 và ô Win32 Edit. Đã thử khởi động lần đầu, mở lại, chuyển đổi Unicode, viết hoa, Backspace và Bật/Tắt. Đã chạy DLL x86 trong trình giả lập Unicorn với các hàm Windows mô phỏng cho các thao tác trên. Chưa kiểm thử giao diện x86, Windows thật, Microsoft Office, trình duyệt hoặc ứng dụng nhắn tin.
 
 Tài liệu công thức tham khảo tại [Chữ Việt Nhanh](https://chuvietnhanh.sourceforge.net/TomGonCongThucCVNSS.htm).

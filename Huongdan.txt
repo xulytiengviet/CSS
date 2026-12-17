@@ -1,0 +1,129 @@
+﻿CVNSS4.0 · Bộ gõ Unicode cho Windows x64 và x86
+================================================
+
+Chữ VN Song Song 4.0 (CVNSS4.0) là bộ gõ tiếng Việt không dấu, rút gọn,
+chỉ sử dụng 26 chữ cái La-tinh. Đây là công trình do Kiều Trường Lâm và
+Trần Tư Bình đồng sáng tạo, được cấp bản quyền số 1850/2020/QTG ngày
+25/3/2020, nhằm mục đích sử dụng song song (không thay thế) Chữ Quốc ngữ.
+
+Công trình kết hợp Chữ Việt Nhanh (của Trần Tư Bình) với hệ thống
+18 ký hiệu dấu thay thế của Kiều Trường Lâm.
+
+Bộ gõ được phát triển bởi Long Ngo.
+
+1. LỰA CHỌN PHIÊN BẢN
+---------------------
+
+    x64    Windows 64-bit
+    x86    Windows 32-bit
+
+Không trộn lẫn các tệp từ hai phiên bản. Nếu đang chạy bản cũ, hãy
+đóng hẳn bộ gõ trong Task Manager trước khi mở bản mới.
+
+2. HƯỚNG DẪN CÀI ĐẶT VÀ SỬ DỤNG
+--------------------------------
+
+Bước 1 — Giải nén
+
+Giải nén toàn bộ tệp ZIP vào một thư mục riêng. Bạn sẽ thấy hai tệp
+trong cùng thư mục.
+
+    CVNSS4.exe     Chạy trực tiếp. Lõi bộ gõ đã được nhúng vào EXE.
+    Huongdan.txt   Hướng dẫn sử dụng.
+
+Xem thêm cách gõ tại https://cvnss.sourceforge.io/
+
+Bước 2 — Khởi động
+
+    1. Chọn bàn phím ENG (US).
+    2. Tắt các bộ gõ tiếng Việt khác đang chạy nếu gặp lỗi.
+    3. Mở CVNSS4.exe.
+
+Bước 3 — Điều khiển bộ gõ
+
+Tìm biểu tượng chữ S ở khay hệ thống bên cạnh đồng hồ. Biểu tượng có
+thể nằm trong mục ẩn ^.
+
+    S xanh đậm    Bộ gõ đang Bật. Bấm S một lần để Tắt, S chuyển xám.
+    S xám         Bộ gõ đang Tắt. Bấm S một lần để Bật, S chuyển xanh.
+
+Bước 4 — Kiểm tra
+
+Thử gõ từng phím trong Notepad, sau đó thử trên ứng dụng bạn thường dùng.
+
+3. VÍ DỤ GÕ CHỮ
+---------------
+
+    Nhập                    Kết quả
+    Tizb Vidf               Tiếng Việt
+    Toiy iwy Vidf Nam.      Tôi yêu Việt Nam.
+    TIZB VIDF               TIẾNG VIỆT
+
+4. QUY TẮC HOẠT ĐỘNG
+--------------------
+
+• Chữ được đổi ngay trong lúc đang gõ.
+• Backspace lùi một phím trong âm tiết đang nhập.
+• Dấu cách, dấu câu, di chuyển con trỏ, nhấp chuột hoặc ngừng gõ hơn
+  8 giây sẽ kết thúc âm tiết.
+• Dán cả đoạn mã từ clipboard sẽ không kích hoạt bộ gõ.
+
+Xử lý mã đa nghĩa
+
+Bộ gõ áp dụng cách chọn mặc định của phiên bản 5.0.0-audit-safe cho
+các mã đa nghĩa. Chẳng hạn, Tizb có thể được đọc là Tiếng hoặc Tyếng.
+Bộ gõ chọn Tiếng.
+
+Khi mã chưa hợp lệ, bộ gõ giữ nguyên các phím gốc.
+
+Hãy Tắt bộ gõ khi nhập tiếng Anh, đường dẫn, mã đăng nhập hoặc mật khẩu,
+đặc biệt là trong trình duyệt.
+
+5. QUYỀN RIÊNG TƯ VÀ BẢO MẬT
+----------------------------
+
+Ứng dụng hoạt động hoàn toàn cục bộ.
+
+• Không ghi nhật ký phím.
+• Không sử dụng mạng.
+• Không thay đổi clipboard.
+• Không tự khởi động cùng Windows.
+
+Khi chạy, EXE tự tạo bản sao CvnssCore.dll trong %LOCALAPPDATA%\CVNSS4
+và kiểm tra mã SHA-256 trước khi nạp. Bạn không cần tải hay đặt DLL
+bên cạnh EXE.
+
+Khi Tắt, bộ gõ gỡ bộ xử lý bàn phím và chuột. Biểu tượng vẫn còn để bạn
+bật lại.
+
+Để đóng hoàn toàn, mở Task Manager → chọn CVNSS4.exe → chọn End task.
+
+6. YÊU CẦU HỆ THỐNG
+-------------------
+
+• Windows 10 (x86, x64) hoặc Windows 11 (x64).
+• .NET Framework 4.8.
+
+7. LƯU Ý VÀ KHẮC PHỤC SỰ CỐ
+---------------------------
+
+Chữ ký số
+
+Bản thử nghiệm chưa được ký số. Windows có thể hiển thị cảnh báo SmartScreen.
+
+Ứng dụng có thể không nhận đủ ký tự
+
+• Ô nhập tùy chỉnh.
+• Trình soạn thảo có tính năng tự sửa chữ.
+• Cửa sổ chạy với quyền cao hơn (Administrator).
+• Ứng dụng chặn SendInput.
+
+Xử lý khi gặp lỗi
+
+Bấm S để Tắt bộ gõ. Nếu ứng dụng báo bản sao lõi không khớp, đóng bộ gõ,
+xóa đúng tệp CvnssCore.dll được chỉ ra trong thông báo rồi mở lại EXE.
+
+Phạm vi kiểm thử
+
+Bộ gõ chưa được kiểm thử trên Office, trình duyệt hoặc các ứng dụng
+nhắn tin trên Windows thật.
