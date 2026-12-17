@@ -37,7 +37,7 @@ Nếu đang dùng bản cũ, mở **Task Manager** → chọn **CVNSS4.exe** →
 
 Bộ gõ hoạt động ngoại tuyến, không ghi nhật ký phím và không thay đổi clipboard. **Tắt khi nhập mật khẩu**, đặc biệt trong trình duyệt hoặc ứng dụng có ô nhập tùy chỉnh. Xem [hướng dẫn đầy đủ](Huongdan.txt) và [cách gõ CVNSS4.0](https://cvnss.sourceforge.io/).
 
-Bản phát hành thử nghiệm chưa ký số. Windows có thể hiển thị cảnh báo SmartScreen. Một số ứng dụng chặn SendInput hoặc chạy với quyền cao hơn có thể không nhận đủ ký tự.
+**Bản v1.1.0 hiện chưa ký Authenticode.** [Quy trình ký mã và xác minh nhà phát hành](SIGNING.md) dành cho các bản tiếp theo. Windows có thể hiển thị cảnh báo SmartScreen. Một số ứng dụng chặn SendInput hoặc chạy với quyền cao hơn có thể không nhận đủ ký tự.
 
 ## Về Chữ VN Song Song 4.0
 
