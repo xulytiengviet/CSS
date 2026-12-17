@@ -93,7 +93,13 @@ def main():
     parser.add_argument("--folder", type=Path, default=ROOT / "downloads")
     parser.add_argument("--compare-build", type=Path, help="Directory containing x64 and x86 builds")
     parser.add_argument("--defender", action="store_true", help="Scan disposable copies on Windows")
+    parser.add_argument("--require-signer", metavar="THUMBPRINT",
+                        help="Require valid timestamped Authenticode signatures on both EXEs and DLLs")
     args = parser.parse_args()
+    if args.require_signer is not None:
+        if not args.defender or len(args.require_signer) != 40 or any(
+                c not in "0123456789abcdefABCDEF" for c in args.require_signer):
+            parser.error("--require-signer needs --defender and a 40-character certificate thumbprint")
     files = collect(args.folder, args.compare_build)
     for name, data in files.items():
         print(digest(data), name, flush=True)
@@ -104,8 +110,11 @@ def main():
                 target = Path(tmp) / name
                 target.parent.mkdir(exist_ok=True)
                 target.write_bytes(data)
-            subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-File",
-                            str(ROOT / "tools" / "scan-defender.ps1"), tmp], check=True)
+            cmd = ["powershell.exe", "-NoProfile", "-NonInteractive", "-File",
+                   str(ROOT / "tools" / "scan-defender.ps1"), tmp]
+            if args.require_signer:
+                cmd += ["-RequireSigner", args.require_signer]
+            subprocess.run(cmd, check=True)
             for name, data in files.items():
                 check((Path(tmp) / name).read_bytes() == data, f"Changed during scan: {name}")
 

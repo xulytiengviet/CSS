@@ -109,7 +109,10 @@ bật lại.
 
 Chữ ký số
 
-Bản thử nghiệm chưa được ký số. Windows có thể hiển thị cảnh báo SmartScreen.
+Bản v1.1.0 phát hành ban đầu chưa ký số. Với bản có chữ ký, bấm chuột
+phải vào CVNSS4.exe → Properties → Digital Signatures → Details để kiểm
+tra tên nhà phát hành và hiệu lực chữ ký. Nếu Windows báo phát hiện
+mối đe dọa, hãy dừng và giữ nguyên cách ly kể cả khi chữ ký hợp lệ.
 
 Ứng dụng có thể không nhận đủ ký tự
 

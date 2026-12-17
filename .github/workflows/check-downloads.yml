@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - 'downloads/**'
+      - 'tools/sign-release.ps1'
+      - 'build.cmd'
+      - 'package.py'
       - 'tools/verify_release.py'
       - 'tools/scan-defender.ps1'
       - '.github/workflows/check-downloads.yml'
@@ -27,3 +30,23 @@ jobs:
       - name: Inspect ZIPs and scan with Microsoft Defender
         shell: powershell
         run: python tools/verify_release.py --defender
+
+      - name: Test both build stages without access to signing credentials
+        shell: powershell
+        run: |
+          .\tools\sign-release.ps1 -BuildOnly
+          python package.py --out dist/test
+          if ($LASTEXITCODE -ne 0) { throw 'Package validation failed' }
+          python tools/verify_release.py --folder dist/test --compare-build bin
+          if ($LASTEXITCODE -ne 0) { throw 'Embedded DLL mismatch' }
+      - name: Confirm unsigned candidates fail the signed release check
+        shell: powershell
+        run: |
+          $fake = '0' * 40
+          cmd /d /c "python tools/verify_release.py --folder dist/test --defender --require-signer $fake > rejection.log 2>&1"
+          $result = Get-Content -Raw rejection.log
+          if ($LASTEXITCODE -eq 0 -or $result -notmatch 'Expected a valid, timestamped publisher signature') {
+            throw "Unsigned rejection test failed. $result"
+          }
+          Write-Output 'Unsigned candidates were correctly rejected.'
+          exit 0

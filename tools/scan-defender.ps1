@@ -1,6 +1,9 @@
 # Scan only temporary copies prepared by verify_release.py. Never execute them.
 [CmdletBinding()]
-param([Parameter(Mandatory)][string]$ScanPath)
+param(
+    [Parameter(Mandatory)][string]$ScanPath,
+    [ValidatePattern('^[a-fA-F0-9]{40}$')][string]$RequireSigner
+)
 $ErrorActionPreference = 'Stop'
 # The parent shell can be PowerShell 7, whose module path also contains
 # incompatible versions of Windows PowerShell's built-in modules.
@@ -15,13 +18,23 @@ if (-not $status.AMServiceEnabled -or -not $status.AntivirusEnabled -or
 Write-Output "Defender engine $($status.AMEngineVersion), definitions $($status.AntivirusSignatureVersion)"
 $files = @(Get-ChildItem -LiteralPath $root -Recurse -File)
 if ($files.Count -ne 6) { throw 'Missing or unexpected scan input. Check Protection history.' }
+$verifiedCount = 0
 foreach ($file in $files) {
     if ($file.Extension -in '.exe', '.dll') {
         $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
         Write-Output "$($file.Directory.Name)/$($file.Name) Authenticode $($sig.Status)"
         if ($sig.Status -notin 'Valid', 'NotSigned') { throw 'Invalid or unverifiable signature.' }
+        if ($RequireSigner) {
+            if ($sig.Status -ne 'Valid' -or $sig.SignatureType -ne 'Authenticode' -or
+                $sig.SignerCertificate.Thumbprint -ne $RequireSigner -or
+                -not $sig.TimeStamperCertificate) {
+                throw "Expected a valid, timestamped publisher signature on $($file.Name)."
+            }
+            $verifiedCount++
+        }
     }
 }
+if ($RequireSigner -and $verifiedCount -ne 4) { throw 'Expected four verified signatures.' }
 $scanner = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
 if (-not (Test-Path -LiteralPath $scanner -PathType Leaf)) {
     throw 'Defender CLI unavailable. No verdict.'

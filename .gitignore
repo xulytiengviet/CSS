@@ -10,3 +10,10 @@
 .vs/
 
 __pycache__/
+
+# Never commit private signing material
+*.pfx
+*.p12
+*.key
+*.pvk
+*.pem

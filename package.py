@@ -1,12 +1,15 @@
 """Package the x64 and x86 Windows builds and reject mixed architectures."""
+from argparse import ArgumentParser
 from pathlib import Path
 from hashlib import sha256
 from struct import unpack_from
 from zipfile import ZipFile, ZIP_DEFLATED
 
 root = Path(__file__).resolve().parent
-dist = root / "dist"
-dist.mkdir(exist_ok=True)
+parser = ArgumentParser(description=__doc__)
+parser.add_argument("--out", type=Path, default=root / "dist")
+dist = parser.parse_args().out
+dist.mkdir(exist_ok=True, parents=True)
 sums = []
 for arch, machine in (("x64", 0x8664), ("x86", 0x14C)):
     binaries = {}
