@@ -1,0 +1,10 @@
+/bin/
+/dist/
+/vectors.tsv
+/check
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+.vs/

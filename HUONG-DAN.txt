@@ -1,0 +1,36 @@
+﻿CVNSS4.0 · Bộ gõ Unicode cho Windows x64 và x86
+========================================
+
+Chọn x64 cho Windows 64-bit, x86 cho Windows 32-bit.
+Không trộn các tệp từ hai phiên bản.
+
+1. Giải nén toàn bộ ZIP vào một thư mục riêng. Để CVNSS4.exe và CvnssCore.dll cạnh nhau.
+2. Chọn bàn phím ENG (US), tắt bộ gõ tiếng Việt khác rồi mở CVNSS4.exe.
+3. Tìm chữ S ở khay hệ thống bên cạnh đồng hồ, có thể nằm trong dấu ^.
+   S xanh đậm là Bật. Bấm S một lần để Tắt, S sẽ chuyển xám. Bấm lại để Bật.
+4. Thử gõ từng phím trong Notepad, sau đó thử ứng dụng bạn thường dùng.
+
+   Tizb Vidf           →  Tiếng Việt
+   Toiy iwy Vidf Nam.  →  Tôi yêu Việt Nam.
+   TIZB VIDF           →  TIẾNG VIỆT
+
+Chữ đổi ngay trong lúc gõ. Backspace lùi một phím trong âm tiết đang nhập.
+Dấu cách, dấu câu, di chuyển con trỏ, nhấp chuột hoặc ngừng hơn 8 giây
+kết thúc âm tiết. Dán cả đoạn mã từ clipboard sẽ không kích hoạt bộ gõ.
+
+Bộ gõ áp dụng cách chọn mặc định của bản 5.0.0-audit-safe cho mã đa nghĩa.
+Chẳng hạn Tizb có thể đọc là Tiếng hoặc Tyếng. Bộ gõ chọn Tiếng.
+Khi mã chưa hợp lệ, bộ gõ giữ các phím gốc. Hãy Tắt khi gõ tiếng Anh,
+đường dẫn, mã đăng nhập hoặc mật khẩu, nhất là trong trình duyệt.
+
+Ứng dụng chạy cục bộ, không ghi nhật ký phím, không dùng mạng, không
+thay clipboard và không tự khởi động cùng Windows. Tắt sẽ gỡ bộ xử lý
+bàn phím và chuột. Biểu tượng vẫn còn để bạn bật lại. Muốn đóng hẳn,
+chọn CVNSS4.exe trong Task Manager rồi chọn End task.
+
+Dành cho Windows 10 (x86, x64) hoặc Windows 11 (x64) có .NET Framework 4.8.
+Bản thử nghiệm chưa ký số. Windows có thể hiển thị cảnh báo SmartScreen.
+Một số ô nhập tùy chỉnh, trình soạn thảo có tự sửa chữ, cửa sổ chạy với
+quyền cao hơn hoặc ứng dụng chặn SendInput có thể không nhận đủ ký tự.
+Nếu gặp lỗi, bấm S để Tắt. Chưa kiểm thử trên Office, trình duyệt hoặc
+ứng dụng nhắn tin trên Windows thật.
