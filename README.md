@@ -6,12 +6,12 @@ Gõ `Tizb Vidf` để nhập **Tiếng Việt** ngay trong ô đang soạn thả
 
 | Hệ điều hành | Tệp tải về |
 | --- | --- |
-| Windows 11 hoặc Windows 10 64-bit | **[Tải bản x64](https://github.com/xulytiengviet/CSS/releases/latest/download/CVNSS4-Windows-x64.zip)** |
-| Windows 10 32-bit | **[Tải bản x86](https://github.com/xulytiengviet/CSS/releases/latest/download/CVNSS4-Windows-x86.zip)** |
+| Windows 11 hoặc Windows 10 64-bit | **[Tải bản x64](https://raw.githubusercontent.com/xulytiengviet/CSS/main/downloads/CVNSS4-Windows-x64.zip)** |
+| Windows 10 32-bit | **[Tải bản x86](https://raw.githubusercontent.com/xulytiengviet/CSS/main/downloads/CVNSS4-Windows-x86.zip)** |
 
 Xem **Settings → System → About → System type** nếu chưa rõ máy đang chạy Windows 32-bit hay 64-bit. Chọn theo Windows, kể cả khi Office có kiến trúc khác. Cần .NET Framework 4.8.
 
-[Thông tin bản phát hành](https://github.com/xulytiengviet/CSS/releases/latest) · [Mã kiểm tra SHA-256](https://github.com/xulytiengviet/CSS/releases/latest/download/SHA256SUMS.txt)
+[Thông tin bản phát hành](https://github.com/xulytiengviet/CSS/releases/latest) · [Mã kiểm tra SHA-256](https://raw.githubusercontent.com/xulytiengviet/CSS/main/downloads/SHA256SUMS.txt)
 
 ## Sử dụng
 

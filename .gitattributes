@@ -3,3 +3,4 @@
 *.txt text eol=crlf
 *.sh text eol=lf
 *.ico binary
+*.zip binary
