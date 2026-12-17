@@ -2,7 +2,9 @@
 
 Gõ `Tizb Vidf` để nhập **Tiếng Việt** ngay trong ô đang soạn thảo. Bộ gõ chạy dưới khay hệ thống, chỉ có một thao tác Bật/Tắt.
 
-**Bộ gõ được phát triển bởi Long Ngo.** Phiên bản 1.1.0 nhúng lõi C++ vào tệp chạy. Mỗi gói ZIP chỉ gồm `CVNSS4.exe` và [`Huongdan.txt`](Huongdan.txt).
+**Long Ngo** phát triển phần mềm bộ gõ CVNSS4.0 và phát hành mã nguồn theo [giấy phép MIT](LICENSE). © 2026 Long Ngo.
+
+Phiên bản 1.1.0 nhúng lõi C++ vào tệp chạy. Mỗi gói ZIP chỉ gồm `CVNSS4.exe` và [`Huongdan.txt`](Huongdan.txt).
 
 ## Tải trực tiếp
 
